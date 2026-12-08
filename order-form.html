@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Your Website | Miller's Website Modification and Creation</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f5f7;color:#1c2331;line-height:1.5}
+header{background:#1c2331;color:#fff;padding:28px 16px;text-align:center}
+header h1{font-size:24px}
+header p{color:#9fb3c8;font-size:14px;margin-top:6px}
+main{max-width:520px;margin:24px auto;padding:0 16px 40px}
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:24px}
+h2{font-size:18px;margin-bottom:4px}
+.sub{font-size:13px;color:#5a6472;margin-bottom:18px}
+label{display:block;font-size:14px;font-weight:bold;margin:14px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #c9d1d9;border-radius:8px;font-size:15px;font-family:inherit}
+textarea{min-height:80px;resize:vertical}
+.price{display:flex;gap:10px;margin-top:6px}
+.price label{flex:1;border:2px solid #c9d1d9;border-radius:8px;padding:10px;text-align:center;font-weight:normal;cursor:pointer}
+.price input{display:none}
+.price input:checked+span{font-weight:bold}
+.price label:has(input:checked){border-color:#e11d48;background:#fff1f4}
+button{width:100%;margin-top:20px;background:#e11d48;color:#fff;border:none;border-radius:8px;padding:14px;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{background:#c1153c}
+footer{text-align:center;font-size:12px;color:#5a6472;padding:16px}
+footer a{color:#e11d48}
+</style>
+</head>
+<body>
+<header>
+<h1>Order Your Website</h1>
+<p>Miller's Website Modification and Creation &middot; Apopka, FL</p>
+</header>
+<main>
+<div class="card">
+<h2>Tell me about you</h2>
+<p class="sub">Fill this out and hit send. It opens your email app with everything filled in, just press send and your order is on its way.</p>
+<form id="orderForm">
+<label for="name">Your name</label>
+<input id="name" name="name" type="text" required placeholder="First and last name">
+
+<label for="phone">Your phone number</label>
+<input id="phone" name="phone" type="tel" required placeholder="(407) 555-0100">
+
+<label for="email">Your email</label>
+<input id="email" name="email" type="email" required placeholder="you@example.com">
+
+<label>What do you need?</label>
+<div class="price">
+<label><input type="radio" name="type" value="New website - $100" required><span>New website<br><b>$100</b></span></label>
+<label><input type="radio" name="type" value="Touchup on a previous website - $50"><span>Touchup<br><b>$50</b></span></label>
+</div>
+
+<label for="details">What's the website for? (business, menu, pages, colors...)</label>
+<textarea id="details" name="details" placeholder="Example: a website for my barbershop with a menu of services and my hours"></textarea>
+
+<button type="submit">Send my order</button>
+</form>
+</div>
+</main>
+<footer>Prefer to text? Call or text (407) 885-4830 &middot; <a href="mailto:milionjay985@gmail.com">milionjay985@gmail.com</a></footer>
+<script>
+document.getElementById('orderForm').addEventListener('submit',function(e){
+e.preventDefault();
+var f=e.target;
+var body='New website order\n\nName: '+f.name.value+'\nPhone: '+f.phone.value+'\nEmail: '+f.email.value+'\nType: '+(f.querySelector('input[name=type]:checked')?f.querySelector('input[name=type]:checked').value:'')+'\n\nDetails:\n'+f.details.value;
+var mail='mailto:milionjay985@gmail.com?subject='+encodeURIComponent('Website order from '+f.name.value)+'&body='+encodeURIComponent(body);
+window.location.href=mail;
+});
+</script>
+</body>
+</html>
