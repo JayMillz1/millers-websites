@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Follow-Up Offers | Miller's Website Modification and Creation</title>
+<style>
+  :root{
+    --red:#e11d2e; --red-bright:#ff2e44; --red-dark:#8b0f1b;
+    --bg:#0a0a0b; --panel:#141416; --panel2:#1b1b1e;
+    --text:#f5f3f2; --muted:#a9a4a3; --line:rgba(255,46,68,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+  header{border-bottom:1px solid var(--line);background:rgba(10,10,11,.9);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+  .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+  .tag{color:var(--muted);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+  .hero{padding:64px 0 40px;text-align:center;position:relative}
+  .hero:before{content:"";position:absolute;inset:-40px 0 auto;height:320px;background:radial-gradient(ellipse at 50% 0%,rgba(225,29,46,.22),transparent 65%);pointer-events:none}
+  .eyebrow{display:inline-block;border:1px solid var(--line);color:var(--red-bright);font-size:12px;letter-spacing:3px;text-transform:uppercase;padding:6px 16px;border-radius:999px;background:rgba(225,29,46,.06)}
+  h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:18px 0 14px;font-weight:800}
+  h1 span{color:var(--red-bright);text-shadow:0 0 28px rgba(255,46,68,.35)}
+  .lead{color:var(--muted);max-width:620px;margin:0 auto;font-size:17px}
+  .lead b{color:var(--text)}
+  .grid{display:grid;gap:22px;padding:28px 0 8px}
+  @media(min-width:860px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:26px 24px 22px;position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(225,29,46,.14)}
+  .card.wide{grid-column:1/-1}
+  .card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red-dark),var(--red-bright),var(--red-dark))}
+  .cat{color:var(--red-bright);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700}
+  .card h2{font-size:22px;margin:6px 0 4px;font-weight:800}
+  .card .blurb{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+  ul.includes{list-style:none;margin:0 0 16px}
+  ul.includes li{padding:7px 0 7px 26px;position:relative;font-size:15px;border-bottom:1px dashed rgba(255,255,255,.06)}
+  ul.includes li:last-child{border-bottom:none}
+  ul.includes li:before{content:"\25B8";position:absolute;left:4px;color:var(--red-bright)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .price{font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--red-dark),var(--red));padding:8px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(225,29,46,.35)}
+  .price em{font-style:normal;font-size:11px;display:block;font-weight:600;opacity:.85;letter-spacing:1px;text-transform:uppercase}
+  .preview{font-size:13px;color:var(--muted)}
+  .preview b{color:var(--red-bright)}
+  .cta{margin-top:14px;padding:11px 16px;border-radius:12px;background:rgba(225,29,46,.08);border:1px dashed var(--line);color:var(--text);font-size:14px}
+  .cta b{color:var(--red-bright)}
+  .es{margin-top:10px;color:var(--muted);font-size:13.5px;font-style:italic;border-top:1px dashed rgba(255,255,255,.08);padding-top:10px}
+  .steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:10px}
+  .step{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:16px}
+  .step .n{color:var(--red-bright);font-weight:800;font-size:13px;letter-spacing:2px}
+  .step p{font-size:14px;color:var(--muted);margin-top:4px}
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:34px 0 48px;text-align:center;color:var(--muted);font-size:14px}
+  footer .who{font-weight:800;color:var(--text);font-size:16px}
+  footer a{color:var(--red-bright);text-decoration:none}
+  .pulse{width:9px;height:9px;border-radius:50%;background:var(--red-bright);display:inline-block;margin-right:8px;box-shadow:0 0 0 0 rgba(255,46,68,.5);animation:p 1.8s infinite}
+  @keyframes p{70%{box-shadow:0 0 0 9px rgba(255,46,68,0)}100%{box-shadow:0 0 0 0 rgba(255,46,68,0)}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><span class="dot"></span><span>Miller's Website Modification &amp; Creation<small>Apopka, Florida</small></span></div>
+  <div class="tag">New site $100 &middot; Touch-up $50</div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">Follow-up &middot; Free preview first</span>
+  <h1>Your website, <span>built and live.</span></h1>
+  <p class="lead">Following up on my note from Saturday. Here is exactly what I would build for you &mdash; <b>a free preview first</b>, so you see your site before you pay anything.</p>
+</div></section>
+
+<main class="wrap"><div class="grid">
+
+  <article class="card">
+    <div class="cat">Barbershop &amp; Suites</div>
+    <h2>Evelinas Barbershop</h2>
+    <p class="blurb">One clean page that shows up on Google when people search for a cut.</p>
+    <ul class="includes">
+      <li>Your services and prices</li>
+      <li>Your hours</li>
+      <li>Your new Semoran Blvd address</li>
+      <li>A gallery of your cuts</li>
+      <li>A button that opens your Booksy booking</li>
+    </ul>
+    <div class="row"><div class="price">$90<em>one page, done</em></div><div class="preview"><b>Free preview</b> before you pay anything</div></div>
+    <div class="cta">Reply <b>&ldquo;yes&rdquo;</b> and I&rsquo;ll get started.</div>
+  </article>
+
+  <article class="card">
+    <div class="cat">Bakery &amp; Restaurant</div>
+    <h2>El Mejor Sabor</h2>
+    <p class="blurb">In English and Spanish, so new customers can find you on Google.</p>
+    <ul class="includes">
+      <li>Your menu</li>
+      <li>Your cakes and tres leches</li>
+      <li>Photos of your food</li>
+      <li>Hours and directions to 75 W Main St</li>
+      <li>English and Spanish on one page</li>
+    </ul>
+    <div class="row"><div class="price">$90<em>one page, done</em></div><div class="preview"><b>Free preview</b> before you pay anything</div></div>
+    <div class="cta">Reply <b>&ldquo;yes&rdquo;</b> and I&rsquo;ll get started.</div>
+    <p class="es">Hola, solo quer&iacute;a saber si les gustar&iacute;a tener una p&aacute;gina web. Les hago una muestra gratis primero. Respondan &ldquo;s&iacute;&rdquo; y empiezo.</p>
+  </article>
+
+  <article class="card wide">
+    <div class="cat">Lawn Service</div>
+    <h2>Jireh Lawn Service</h2>
+    <p class="blurb">A fast, modern site that's easier to find on Google than the current Wix page.</p>
+    <ul class="includes">
+      <li>Your services</li>
+      <li>The towns you cover: Apopka, Mount Dora, Winter Garden and more</li>
+      <li>A way for customers to call or request a quote</li>
+    </ul>
+    <div class="row"><div class="price">$50<em>full rebuild</em></div><div class="preview"><b>Free preview</b> before you pay anything</div></div>
+    <div class="cta">Reply <b>&ldquo;yes&rdquo;</b> and I&rsquo;ll get started.</div>
+  </article>
+
+  <article class="card wide">
+    <div class="cat">How it works</div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><p>You reply &ldquo;yes&rdquo; and I build a free preview of your site.</p></div>
+      <div class="step"><div class="n">02</div><p>You look it over and tell me what to change.</p></div>
+      <div class="step"><div class="n">03</div><p>You like it, you pay, and your site goes live the same day.</p></div>
+    </div>
+  </article>
+
+</div></main>
+
+<footer><div class="wrap">
+  <div class="who"><span class="pulse"></span>Jay Milion</div>
+  Miller's Website Modification and Creation<br>
+  <a href="tel:4078854830">407-885-4830</a> &middot; <a href="mailto:milionjay985@gmail.com">milionjay985@gmail.com</a>
+</div></footer>
+</body>
+</html>
